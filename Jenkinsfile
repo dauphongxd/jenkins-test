@@ -1,9 +1,5 @@
 pipeline {
     agent any
-
-    tools {
-        maven 'apache-maven-3.9.14'
-    }
  
     stages {
         stage('Checkout') {
@@ -14,7 +10,7 @@ pipeline {
  
         stage('Build and Test') {
             steps {
-                sh 'mvn clean test'
+                sh '/opt/homebrew/bin/mvn clean test'
             }
             post {
                 always {
